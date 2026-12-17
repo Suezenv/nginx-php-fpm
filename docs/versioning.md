@@ -17,14 +17,16 @@ The latest tag will always follow the main branch in git. the other versions wil
 
 | Docker Tag | PHP Version | Nginx Version | Alpine Version | Container Scripts | Notes                            |
 |------------|-------------|---------------|----------------|-------------------|----------------------------------|
-| 6.0.0      | 8.5.13      | 1.30.7        | 3.24           | 0.3.17            | upgrade to php 8.5.x             |
 | 6.0.1      | 8.5.14      | 1.30.7        | 3.24           | 0.3.17            | fix  SecurityPHP 17 Dec 2026     |
+| 6.0.0      | 8.5.13      | 1.30.7        | 3.24           | 0.3.17            | upgrade to php 8.5.x             |
+
 
 
 #### PHP 8.4.x
 
 | Docker Tag | PHP Version | Nginx Version | Alpine Version | Container Scripts | Notes                            |
 |------------|-------------|---------------|----------------|-------------------|----------------------------------|
+| 5.0.3      | 8.4.29      | 1.28.0        | 3.24           | 0.3.17            | fix  SecurityPHP 17 Dec 2026     |
 | 5.0.2      | 8.4.27      | 1.28.0        | 3.24           | 0.3.17            | upgrade to php 8.4.27            |
 | 5.0.1      | 8.4.22      | 1.28.0        | 3.22           | 0.3.17            | fix Xdebug and improve line logs |
 | 5.0.0      | 8.4.16      | 1.28.0        | 3.22           | 0.3.17            | upgrade to php 8.4               |
@@ -33,6 +35,7 @@ The latest tag will always follow the main branch in git. the other versions wil
 
 | Docker Tag | PHP Version | Nginx Version | Alpine Version | Container Scripts | Notes                                            |
 |------------|-------------|---------------|----------------|-------------------|--------------------------------------------------|
+| 3.1.9      | 8.2.37      | 1.24-r6       | 3.24           | 0.3.17            | fix  SecurityPHP 17 Dec 2026                     |
 | 3.1.8      | 8.2.35      | 1.24-r6       | 3.18           | 0.3.17            | upgrade to php 8.2.35                            |
 | 3.1.7      | 8.2.29      | 1.28.0        | 3.22           | 0.3.17            | fix  issue of truncated stderr logs              |
 | 3.1.6      | 8.2.7       | 1.24-r6       | 3.18           | 0.3.17            | upgrade to php 8.2.5                             |
