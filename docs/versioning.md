@@ -18,6 +18,7 @@ The latest tag will always follow the main branch in git. the other versions wil
 | Docker Tag | PHP Version | Nginx Version | Alpine Version | Container Scripts | Notes                            |
 |------------|-------------|---------------|----------------|-------------------|----------------------------------|
 | 6.0.0      | 8.5.13      | 1.30.7        | 3.24           | 0.3.17            | upgrade to php 8.5.x             |
+| 6.0.1      | 8.5.14      | 1.30.7        | 3.24           | 0.3.17            | fix  SecurityPHP 17 Dec 2026     |
 
 
 #### PHP 8.4.x

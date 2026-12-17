@@ -1,4 +1,4 @@
-FROM php:8.5.13-fpm-alpine3.24
+FROM php:8.5.14-fpm-alpine3.24
 
 LABEL maintainer="Ric Harvey <ric@squarecows.com>"
 
