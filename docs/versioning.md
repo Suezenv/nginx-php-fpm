@@ -20,7 +20,8 @@ The latest tag will always follow the main branch in git. the other versions wil
 |------------|-------------|---------------|----------------|-------------------|----------------------------------|
 | 5.0.0      | 8.4.16      | 1.28.0        | 3.22           | 0.3.17            | upgrade to php 8.4               |
 | 5.0.1      | 8.4.22      | 1.28.0        | 3.22           | 0.3.17            | fix Xdebug and improve line logs |
-| 5.0.2      | 8.4.27      | 1.28.0        | 3.24            | 0.3.17            | upgrade to php 8.4.27            |
+| 5.0.2      | 8.4.27      | 1.28.0        | 3.24            | 0.3.17            | upgrade to php 8.4.27           |
+| 5.0.3      | 8.4.29      | 1.28.0        | 3.24            | 0.3.17            | Fix Security 17 Dec 2026        |
 
 
 #### PHP 8.2.x
