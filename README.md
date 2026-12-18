@@ -14,6 +14,8 @@ If you have improvements or suggestions please open an issue or pull request on 
 |-----|-------|-----|--------|--------|
 | latest/1.9.0 | Master Branch |1.16.1 | 7.4.5 | 3.11 |
 | latest/1.9.3 | Master Branch |1.16.1 | 7.4.33 | 3.16 |
+| 1.9.4 | 1.9.4 branch |1.16.1 | 7.4.34-dev (php.net CVE-2026-109618/109619 branch) | 3.16 |
+| 1.9.5 | 1.9.5 branch |1.16.1 | 7.4.33-sec20261217 (remicollet/php-src-security backports) | 3.16 |
 
 For other tags please see: [versioning](https://gitlab.com/ric_harvey/nginx-php-fpm/blob/master/docs/versioning.md)
 
@@ -23,23 +25,30 @@ For other tags please see: [versioning](https://gitlab.com/ric_harvey/nginx-php-
 
 
 ### Updating the PHP Version
-To update the PHP version
 
 1. **Modify the `Dockerfile`**
-   Replace the base image with the desired PHP version. For example:
+
+   PHP 7.4 is EOL, so PHP is rebuilt from the `PHP-7.4-security-backports` branch of
+   [remicollet/php-src-security](https://github.com/remicollet/php-src-security) (7.4.33 with the
+   security fixes of 8.2.x). To take newer backports, update the pinned commit and the
+   version suffix:
    ```dockerfile
-   FROM php:7.4.33-fpm-alpine3.16
+   ARG PHP_SRC_COMMIT=acc72f72a44ad321bab38f37d4bd80c369db1b08
+   ARG PHP_VERSION_SUFFIX=-sec20261217
+   ```
+   `php -v` then shows `7.4.33-sec20261217`.
 
-2. ** Update [versioning](docs/versioning.md) **
+2. **Update [versioning](docs/versioning.md)**
 
-2. **Build the Docker image**
-    ```shell
-   docker build -t 3sdockerregistry.azurecr.io/richarvey/nginx-php-fpm:1.9.4 .
+3. **Build the Docker image**
+   ```shell
+   docker build -t 3sdockerregistry.azurecr.io/richarvey/nginx-php-fpm:1.9.5 .
+   ```
 
-3. **Push the image to the registry**
-    ```shell
-   docker push 3sdockerregistry.azurecr.io/richarvey/nginx-php-fpm:1.9.4
-
+4. **Push the image to the registry**
+   ```shell
+   docker push 3sdockerregistry.azurecr.io/richarvey/nginx-php-fpm:1.9.5
+   ```
 
 ## Quick Start
 To pull from docker hub:

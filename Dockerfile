@@ -1,8 +1,11 @@
 FROM php:7.4.33-fpm-alpine3.16
 
-# Recompile PHP 7.4 depuis le backport de sécurité CVE-2026-109618/109619.
-# Conserver l'image de base et son ABI PHP 7.4 pour les extensions existantes.
-ARG PHP_PATCH_BRANCH=PHP-7.4-CVE-2026-109618-109619
+# PHP 7.4 is EOL: rebuild it from Remi Collet's security backports (php-7.4.33 + fixes from 8.2.x,
+# see NEWS in that branch), pinned on a commit. The suffix makes php -v tell a patched build apart.
+# To update: new PHP_SRC_COMMIT, new PHP_VERSION_SUFFIX, new line in docs/versioning.md.
+ARG PHP_SRC_REPO=https://github.com/remicollet/php-src-security.git
+ARG PHP_SRC_COMMIT=acc72f72a44ad321bab38f37d4bd80c369db1b08
+ARG PHP_VERSION_SUFFIX=-sec20261217
 
 RUN set -eux; \
     apk add --no-cache --virtual .php-rebuild-deps \
@@ -24,9 +27,12 @@ RUN set -eux; \
         zlib-dev; \
     docker-php-source extract; \
     rm -rf /usr/src/php; \
-    git clone --depth=1 --branch "$PHP_PATCH_BRANCH" \
-        https://github.com/php/php-src.git /usr/src/php; \
+    git init -q /usr/src/php; \
     cd /usr/src/php; \
+    git fetch --depth=1 "$PHP_SRC_REPO" "$PHP_SRC_COMMIT"; \
+    git checkout -q FETCH_HEAD; \
+    sed -i "s/^AC_INIT(\[PHP\],\[7\.4\.33\],/AC_INIT([PHP],[7.4.33${PHP_VERSION_SUFFIX}],/" configure.ac; \
+    grep -q "7\.4\.33${PHP_VERSION_SUFFIX}" configure.ac; \
     export CFLAGS="$PHP_CFLAGS" \
            CPPFLAGS="$PHP_CPPFLAGS" \
            LDFLAGS="$PHP_LDFLAGS"; \
